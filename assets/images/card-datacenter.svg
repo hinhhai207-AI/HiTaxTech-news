@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="dcBg" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7FAFF"/>
+      <stop offset="100%" stop-color="#E2ECFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#dcBg)"/>
+  <!-- Minimalist Server Monoliths -->
+  <g>
+    <rect x="210" y="130" width="135" height="340" rx="10" fill="#FFFFFF" stroke="#0F294A" stroke-width="2.5"/>
+    <rect x="412" y="100" width="135" height="370" rx="10" fill="#0F294A"/>
+    <rect x="614" y="130" width="135" height="340" rx="10" fill="#FFFFFF" stroke="#0F294A" stroke-width="2.5"/>
+  </g>
+  <!-- Rack Blades & Status Dots -->
+  <g stroke="#0F294A" stroke-opacity="0.25" stroke-width="2">
+    <path d="M236 185H319M236 230H319M236 275H319M236 320H319M236 365H319M236 410H319"/>
+    <path d="M640 185H723M640 230H723M640 275H723M640 320H723M640 365H723M640 410H723"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2">
+    <path d="M438 155H521M438 200H521M438 245H521M438 290H521M438 335H521M438 380H521M438 425H521"/>
+  </g>
+  <!-- Liquid cooling wave lines -->
+  <path d="M120 495C240 460 360 530 480 495C600 460 720 530 840 495" stroke="#1E4E8C" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M120 520C240 485 360 555 480 520C600 485 720 555 840 520" stroke="#0F294A" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

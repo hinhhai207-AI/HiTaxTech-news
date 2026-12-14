@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Trị Tin Tức — VECTO Công Nghệ &amp; AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('vecto-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="VECTO Trang tin tức">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect width="24" height="24" rx="6" fill="currentColor" />
+            <path d="M7 7.5L12 16.5L17 7.5" stroke="var(--brand-mark-stroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">VECTO</span>
+          <span class="brand-tagline">QUẢN TRỊ TIN TỨC · AI</span>
+        </span>
+      </a>
+
+      <nav class="main-nav admin-top-nav" aria-label="Điều hướng hệ thống">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Trang tin tức</a></li>
+          <li><button type="button" class="nav-link is-active" data-admin-nav="articles">Bài viết</button></li>
+          <li><button type="button" class="nav-link" data-admin-nav="categories">Chuyên mục</button></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="openCreateBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+          <span>Thêm tin mới</span>
+        </button>
+
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Chuyển đổi giao diện sáng/tối"
+          aria-pressed="false"
+          title="Chuyển đổi giao diện tối (Dark mode)"
+        >
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+          <span class="theme-label" id="themeLabel">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content admin-main">
+    <div class="container">
+      <!-- Page Title Bar -->
+      <section class="admin-hero-bar">
+        <div>
+          <span class="editorial-edition">CMS · CÔNG NGHỆ &amp; TRÍ TUỆ NHÂN TẠO</span>
+          <h1 class="admin-page-title">Quản Trị Tin Tức</h1>
+          <p class="admin-page-subtitle">
+            Thêm mới, chỉnh sửa, sắp xếp vị trí hiển thị hoặc xóa bài viết. Mọi thay đổi được đồng bộ trực tiếp với trang chủ.
+          </p>
+        </div>
+        <div class="admin-hero-actions">
+          <a href="index.html" class="btn btn-outline">Xem trang chủ →</a>
+        </div>
+      </section>
+
+      <!-- Section Tabs -->
+      <div class="admin-tabs" role="tablist" aria-label="Khu vực quản trị">
+        <button
+          type="button"
+          class="admin-tab is-active"
+          id="tabArticlesBtn"
+          role="tab"
+          aria-selected="true"
+          aria-controls="articlesPanel"
+          data-tab="articles"
+        >
+          <span>Quản lý Bài viết</span>
+          <span class="tab-badge" id="tabArticlesCount">0</span>
+        </button>
+        <button
+          type="button"
+          class="admin-tab"
+          id="tabCategoriesBtn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="categoriesPanel"
+          data-tab="categories"
+        >
+          <span>Chuyên mục</span>
+          <span class="tab-badge" id="tabCategoriesCount">0</span>
+        </button>
+      </div>
+
+      <!-- Articles Panel -->
+      <div id="articlesPanel" role="tabpanel" aria-labelledby="tabArticlesBtn">
+        <!-- KPI Summary Cards -->
+        <section class="stats-grid" aria-label="Thống kê bài viết">
+          <div class="stat-card">
+            <span class="stat-label">Tổng số bài viết</span>
+            <strong class="stat-value" id="statTotal">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Tin nổi bật (Hero 2/3)</span>
+            <strong class="stat-value" id="statHero">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Đọc nhiều nhất (Top 3)</span>
+            <strong class="stat-value" id="statMostRead">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Lưới tin tức (3 cột)</span>
+            <strong class="stat-value" id="statGrid">0</strong>
+          </div>
+        </section>
+
+        <!-- Filter & Search Toolbar -->
+        <section class="admin-toolbar" aria-label="Tìm kiếm và lọc bài viết">
+          <div class="search-field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Tìm theo tiêu đề, tác giả hoặc tóm tắt..."
+              aria-label="Tìm kiếm bài viết"
+            />
+          </div>
+
+          <div class="toolbar-filters">
+            <select id="filterPlacement" class="filter-select" aria-label="Lọc theo vị trí hiển thị">
+              <option value="all">Tất cả vị trí</option>
+              <option value="hero">Tin nổi bật (Hero)</option>
+              <option value="mostRead">Đọc nhiều nhất</option>
+              <option value="grid">Lưới tin tức</option>
+            </select>
+
+            <select id="filterCategory" class="filter-select" aria-label="Lọc theo chuyên mục">
+              <option value="all">Tất cả chuyên mục</option>
+            </select>
+
+            <button type="button" id="resetDefaultBtn" class="btn btn-outline btn-sm" title="Khôi phục bộ bài viết mẫu ban đầu">
+              Khôi phục mặc định
+            </button>
+          </div>
+        </section>
+
+        <!-- Articles Table -->
+        <section class="table-card" aria-label="Danh sách bài viết">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Bài viết</th>
+                  <th>Chuyên mục</th>
+                  <th>Vị trí</th>
+                  <th>Ngày đăng</th>
+                  <th class="col-actions">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="articlesTableBody">
+                <!-- Populated by admin.js -->
+              </tbody>
+            </table>
+          </div>
+          <div id="tableEmptyState" class="empty-state is-hidden">
+            Không tìm thấy bài viết nào khớp với bộ lọc hiện tại.
+          </div>
+        </section>
+      </div>
+
+      <!-- Categories Panel -->
+      <div id="categoriesPanel" class="is-hidden" role="tabpanel" aria-labelledby="tabCategoriesBtn">
+        <section class="admin-toolbar" aria-label="Tìm kiếm và quản lý chuyên mục">
+          <div class="search-field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="categorySearchInput"
+              placeholder="Tìm kiếm tên chuyên mục hoặc mô tả..."
+              aria-label="Tìm kiếm chuyên mục"
+            />
+          </div>
+
+          <div class="toolbar-filters">
+            <button type="button" id="openCategoryCreateBtn" class="btn btn-primary btn-sm">
+              + Thêm chuyên mục
+            </button>
+            <button type="button" id="resetCategoriesBtn" class="btn btn-outline btn-sm" title="Khôi phục danh sách chuyên mục mặc định">
+              Khôi phục chuyên mục
+            </button>
+          </div>
+        </section>
+
+        <section class="table-card" aria-label="Danh sách chuyên mục">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Tên chuyên mục</th>
+                  <th>Mô tả</th>
+                  <th>Số bài viết</th>
+                  <th>Ẩn chuyên mục</th>
+                  <th class="col-actions">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="categoriesTableBody">
+                <!-- Populated by admin.js -->
+              </tbody>
+            </table>
+          </div>
+          <div id="categoryEmptyState" class="empty-state is-hidden">
+            Không tìm thấy chuyên mục nào phù hợp.
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Create / Edit Article Modal -->
+  <div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle" hidden>
+    <div class="modal-panel editor-modal-panel">
+      <div class="modal-topbar">
+        <span class="modal-category" id="editorModalTag">BÀI VIẾT MỚI</span>
+        <button type="button" class="modal-close" id="editorCloseBtn" aria-label="Đóng biểu mẫu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="articleForm" class="editor-form" novalidate>
+        <input type="hidden" id="articleId" />
+        <h2 id="editorModalTitle" class="editor-heading">Thêm tin tức mới</h2>
+
+        <div class="form-grid">
+          <div class="form-group form-span-2">
+            <label for="articleTitle">Tiêu đề bài viết <span class="req">*</span></label>
+            <input
+              type="text"
+              id="articleTitle"
+              required
+              placeholder="Ví dụ: Kiến trúc AI đa tác nhân thay đổi quy trình phát triển phần mềm"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="articleCategory">Chuyên mục <span class="req">*</span></label>
+            <select id="articleCategory" required>
+              <option value="Trí tuệ nhân tạo">Trí tuệ nhân tạo</option>
+              <option value="Phần cứng & Chip">Phần cứng &amp; Chip</option>
+              <option value="An ninh mạng">An ninh mạng</option>
+              <option value="Robotics">Robotics</option>
+              <option value="Khoa học số">Khoa học số</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="articlePlacement">Vị trí hiển thị <span class="req">*</span></label>
+            <select id="articlePlacement" required>
+              <option value="grid">Lưới tin tức (3 cột)</option>
+              <option value="hero">Tin nổi bật (Hero 2/3)</option>
+              <option value="mostRead">Đọc nhiều nhất (Top 3)</option>
+            </select>
+            <span class="field-hint">Chọn "Tin nổi bật" sẽ đưa bài Hero cũ về Lưới tin tức.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="articleAuthor">Tác giả</label>
+            <input type="text" id="articleAuthor" placeholder="Ví dụ: Minh Khôi" />
+          </div>
+
+          <div class="form-group">
+            <label for="articleDate">Ngày đăng</label>
+            <input type="text" id="articleDate" placeholder="14 Tháng 12, 2026" />
+          </div>
+
+          <div class="form-group">
+            <label for="articleReadTime">Thời lượng đọc</label>
+            <input type="text" id="articleReadTime" placeholder="5 phút đọc" />
+          </div>
+
+          <div class="form-group">
+            <label for="imagePreset">Chọn ảnh mẫu nhanh</label>
+            <select id="imagePreset">
+              <!-- Populated by admin.js -->
+            </select>
+          </div>
+
+          <div class="form-group form-span-2">
+            <label for="articleImage">Đường dẫn ảnh hoặc tải ảnh từ máy</label>
+            <div class="image-input-row">
+              <input
+                type="text"
+                id="articleImage"
+                placeholder="assets/images/card-chip.svg hoặc https://..."
+              />
+              <label class="btn btn-outline btn-upload" for="imageFileInput">
+                Tải ảnh lên
+                <input type="file" id="imageFileInput" accept="image/*" hidden />
+              </label>
+            </div>
+            <div class="image-preview-box">
+              <img id="imagePreview" src="assets/images/card-chip.svg" alt="Xem trước ảnh đại diện" />
+              <span class="image-preview-note">Xem trước ảnh hiển thị trên Card / Hero</span>
+            </div>
+          </div>
+
+          <div class="form-group form-span-2">
+            <label for="articleExcerpt">Tóm tắt ngắn <span class="req">*</span></label>
+            <textarea
+              id="articleExcerpt"
+              rows="2"
+              required
+              placeholder="Mô tả ngắn gọn điểm nhấn chính của bài viết..."
+            ></textarea>
+          </div>
+
+          <div class="form-group form-span-2">
+            <label for="articleContent">Nội dung chi tiết <span class="req">*</span></label>
+            <textarea
+              id="articleContent"
+              rows="6"
+              required
+              placeholder="Nhập nội dung bài viết. Dùng một dòng trống để tách các đoạn văn..."
+            ></textarea>
+          </div>
+        </div>
+
+        <p class="form-error is-hidden" id="formError" role="alert"></p>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="editorCancelBtn">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="editorSubmitBtn">Lưu bài viết</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Preview Article Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-topbar">
+        <span class="modal-category" id="previewCategory"></span>
+        <button type="button" class="modal-close" id="previewCloseBtn" aria-label="Đóng xem trước">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <article class="modal-body" id="previewBody"></article>
+    </div>
+  </div>
+
+  <!-- Create / Edit Category Modal -->
+  <div class="modal-backdrop" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle" hidden>
+    <div class="modal-panel confirm-panel category-modal-panel">
+      <div class="modal-topbar">
+        <span class="modal-category" id="categoryModalTag">CHUYÊN MỤC MỚI</span>
+        <button type="button" class="modal-close" id="categoryCloseBtn" aria-label="Đóng biểu mẫu chuyên mục">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="categoryForm" class="editor-form" novalidate>
+        <input type="hidden" id="categoryId" />
+        <h2 id="categoryModalTitle" class="editor-heading">Thêm chuyên mục mới</h2>
+
+        <div class="form-grid">
+          <div class="form-group form-span-2">
+            <label for="categoryName">Tên chuyên mục <span class="req">*</span></label>
+            <input
+              type="text"
+              id="categoryName"
+              required
+              placeholder="Ví dụ: Điện toán đám mây"
+            />
+          </div>
+
+          <div class="form-group form-span-2">
+            <label for="categoryDescription">Mô tả ngắn</label>
+            <textarea
+              id="categoryDescription"
+              rows="3"
+              placeholder="Mô tả ngắn gọn phạm vi chủ đề của chuyên mục..."
+            ></textarea>
+          </div>
+
+          <div class="form-group form-span-2">
+            <label class="modal-check-row" for="categoryHidden">
+              <input type="checkbox" id="categoryHidden" />
+              <span>Ẩn tin thuộc chuyên mục này trên trang bài viết (bỏ chọn để hiện)</span>
+            </label>
+          </div>
+        </div>
+
+        <p class="form-error is-hidden" id="categoryFormError" role="alert"></p>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="categoryCancelBtn">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="categorySubmitBtn">Lưu chuyên mục</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="modal-panel confirm-panel">
+      <div class="confirm-content">
+        <h2 id="confirmTitle" class="confirm-title">Xác nhận thao tác</h2>
+        <p id="confirmMessage" class="confirm-message"></p>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-outline" id="confirmCancelBtn">Hủy</button>
+          <button type="button" class="btn btn-danger" id="confirmOkBtn">Xác nhận</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="adminToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

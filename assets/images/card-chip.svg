@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="chipBg" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7FAFF"/>
+      <stop offset="100%" stop-color="#E1ECFA"/>
+    </linearGradient>
+    <linearGradient id="die" x1="330" y1="150" x2="630" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F294A"/>
+      <stop offset="100%" stop-color="#1B4782"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#chipBg)"/>
+  <g stroke="#0F294A" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 100H960M0 200H960M0 300H960M0 400H960M0 500H960"/>
+    <path d="M120 0V600M240 0V600M360 0V600M480 0V600M600 0V600M720 0V600M840 0V600"/>
+  </g>
+  <!-- Bus traces -->
+  <g stroke="#0F294A" stroke-width="2.2" stroke-opacity="0.35" stroke-linecap="round">
+    <path d="M140 220H320M140 260H320M140 300H320M140 340H320M140 380H320"/>
+    <path d="M640 220H820M640 260H820M640 300H820M640 340H820M640 380H820"/>
+    <path d="M400 70V140M440 70V140M480 70V140M520 70V140M560 70V140"/>
+    <path d="M400 460V530M440 460V530M480 460V530M520 460V530M560 460V530"/>
+  </g>
+  <!-- Outer substrate -->
+  <rect x="310" y="130" width="340" height="340" rx="28" fill="#FFFFFF" stroke="#0F294A" stroke-width="2.5"/>
+  <!-- Silicon Die -->
+  <rect x="355" y="175" width="250" height="250" rx="18" fill="url(#die)"/>
+  <!-- Inner Core Matrices -->
+  <g fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2">
+    <rect x="385" y="205" width="84" height="84" rx="8"/>
+    <rect x="491" y="205" width="84" height="84" rx="8"/>
+    <rect x="385" y="311" width="84" height="84" rx="8"/>
+    <rect x="491" y="311" width="84" height="84" rx="8"/>
+  </g>
+  <circle cx="480" cy="300" r="24" fill="#FFFFFF"/>
+  <circle cx="480" cy="300" r="10" fill="#0F294A"/>
+  <!-- Trace terminal dots -->
+  <g fill="#0F294A">
+    <circle cx="140" cy="220" r="4"/><circle cx="140" cy="300" r="4"/><circle cx="140" cy="380" r="4"/>
+    <circle cx="820" cy="220" r="4"/><circle cx="820" cy="300" r="4"/><circle cx="820" cy="380" r="4"/>
+  </g>
+</svg>

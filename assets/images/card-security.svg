@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="secBg" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F9FE"/>
+      <stop offset="100%" stop-color="#E0EAF8"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="360" y1="120" x2="600" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F294A"/>
+      <stop offset="100%" stop-color="#1E4E8C"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#secBg)"/>
+  <!-- Lattice Grid -->
+  <g stroke="#0F294A" stroke-opacity="0.1" stroke-width="1.2">
+    <polygon points="480,60 710,190 710,410 480,540 250,410 250,190" fill="none"/>
+    <polygon points="480,105 670,212 670,388 480,495 290,388 290,212" fill="none"/>
+  </g>
+  <!-- Cryptographic Shield -->
+  <path d="M480 120L625 178V308C625 396 562 458 480 488C398 458 335 396 335 308V178L480 120Z" fill="url(#shield)"/>
+  <path d="M480 148L598 196V306C598 378 547 430 480 456C413 430 362 378 362 306V196L480 148Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
+  <!-- Keyhole / Zero-Trust Lock Geometry -->
+  <rect x="446" y="275" width="68" height="58" rx="10" fill="#FFFFFF"/>
+  <path d="M458 275V256C458 243.85 467.85 234 480 234C492.15 234 502 243.85 502 256V275" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="480" cy="304" r="8" fill="#0F294A"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="roboBg" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FBFF"/>
+      <stop offset="100%" stop-color="#E4EEF9"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#roboBg)"/>
+  <!-- Kinematic arc background -->
+  <circle cx="480" cy="310" r="210" stroke="#0F294A" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="5 7"/>
+  <circle cx="480" cy="310" r="150" stroke="#0F294A" stroke-opacity="0.24" stroke-width="1.5"/>
+  <!-- Articulated Minimalist Robotic Arm Silhouette -->
+  <g stroke="#0F294A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="230" y="450" width="160" height="28" rx="14" fill="#0F294A"/>
+    <path d="M310 450L380 310L535 235" stroke-width="26" stroke="#FFFFFF"/>
+    <path d="M310 450L380 310L535 235" stroke-width="4" stroke="#0F294A"/>
+    <!-- Joints -->
+    <circle cx="310" cy="450" r="22" fill="#0F294A"/>
+    <circle cx="310" cy="450" r="8" fill="#FFFFFF"/>
+    <circle cx="380" cy="310" r="24" fill="#FFFFFF" stroke="#0F294A" stroke-width="4"/>
+    <circle cx="380" cy="310" r="9" fill="#0F294A"/>
+    <circle cx="535" cy="235" r="20" fill="#0F294A"/>
+    <circle cx="535" cy="235" r="7" fill="#FFFFFF"/>
+    <!-- Precision Gripper -->
+    <path d="M555 225L620 198L655 225" fill="none" stroke="#0F294A" stroke-width="6"/>
+    <path d="M555 245L615 278L655 256" fill="none" stroke="#0F294A" stroke-width="6"/>
+  </g>
+  <!-- Floating Geometric Cube Target -->
+  <g transform="translate(650,185)">
+    <polygon points="40,0 80,23 80,69 40,92 0,69 0,23" fill="#0F294A" fill-opacity="0.12" stroke="#0F294A" stroke-width="2.5"/>
+    <path d="M0 23L40 46L80 23M40 46V92" stroke="#0F294A" stroke-width="2"/>
+  </g>
+</svg>

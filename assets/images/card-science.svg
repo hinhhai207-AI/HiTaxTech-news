@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="sciBg" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7FAFF"/>
+      <stop offset="100%" stop-color="#E1ECFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#sciBg)"/>
+  <!-- Molecular Helix Curves -->
+  <path d="M180 390C270 170 390 170 480 300C570 430 690 430 780 210" stroke="#0F294A" stroke-width="10" stroke-linecap="round"/>
+  <path d="M180 210C270 430 390 430 480 300C570 170 690 170 780 390" stroke="#1E4E8C" stroke-opacity="0.45" stroke-width="10" stroke-linecap="round"/>
+  <!-- Hydrogen bond cross-links -->
+  <g stroke="#0F294A" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="4 5">
+    <line x1="245" y1="265" x2="245" y2="335"/>
+    <line x1="330" y1="205" x2="330" y2="395"/>
+    <line x1="630" y1="205" x2="630" y2="395"/>
+    <line x1="715" y1="265" x2="715" y2="335"/>
+  </g>
+  <!-- Molecular Nodes -->
+  <g>
+    <circle cx="330" cy="205" r="14" fill="#FFFFFF" stroke="#0F294A" stroke-width="3"/>
+    <circle cx="330" cy="395" r="14" fill="#0F294A"/>
+    <circle cx="480" cy="300" r="20" fill="#0F294A"/>
+    <circle cx="480" cy="300" r="7" fill="#FFFFFF"/>
+    <circle cx="630" cy="205" r="14" fill="#0F294A"/>
+    <circle cx="630" cy="395" r="14" fill="#FFFFFF" stroke="#0F294A" stroke-width="3"/>
+  </g>
+</svg>

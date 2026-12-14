@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7FAFF"/>
+      <stop offset="55%" stop-color="#EAF1FB"/>
+      <stop offset="100%" stop-color="#DCE8F8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1E4E8C" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0F294A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="core" x1="480" y1="200" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F294A"/>
+      <stop offset="100%" stop-color="#1E4E8C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Subtle architectural grid -->
+  <g stroke="#0F294A" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 120H1280M0 240H1280M0 360H1280M0 480H1280M0 600H1280"/>
+    <path d="M160 0V720M320 0V720M480 0V720M640 0V720M800 0V720M960 0V720M1120 0V720"/>
+  </g>
+  <circle cx="640" cy="360" r="320" fill="url(#glow)"/>
+  <!-- Orbital reasoning rings -->
+  <circle cx="640" cy="360" r="245" stroke="#0F294A" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <circle cx="640" cy="360" r="185" stroke="#0F294A" stroke-opacity="0.32" stroke-width="1.5"/>
+  <circle cx="640" cy="360" r="120" stroke="#1E4E8C" stroke-opacity="0.5" stroke-width="2"/>
+  <!-- Connecting neural vectors -->
+  <g stroke="#0F294A" stroke-opacity="0.28" stroke-width="1.6">
+    <line x1="340" y1="230" x2="640" y2="360"/>
+    <line x1="310" y1="450" x2="640" y2="360"/>
+    <line x1="940" y1="220" x2="640" y2="360"/>
+    <line x1="960" y1="470" x2="640" y2="360"/>
+    <line x1="640" y1="115" x2="640" y2="605"/>
+    <line x1="340" y1="230" x2="640" y2="115"/>
+    <line x1="940" y1="220" x2="640" y2="115"/>
+    <line x1="310" y1="450" x2="640" y2="605"/>
+    <line x1="960" y1="470" x2="640" y2="605"/>
+  </g>
+  <!-- Peripheral Glass Nodes -->
+  <g>
+    <circle cx="340" cy="230" r="16" fill="#FFFFFF" stroke="#0F294A" stroke-width="2.5"/>
+    <circle cx="340" cy="230" r="5" fill="#0F294A"/>
+    <circle cx="310" cy="450" r="14" fill="#FFFFFF" stroke="#0F294A" stroke-width="2.5"/>
+    <circle cx="310" cy="450" r="4.5" fill="#1E4E8C"/>
+    <circle cx="940" cy="220" r="16" fill="#FFFFFF" stroke="#0F294A" stroke-width="2.5"/>
+    <circle cx="940" cy="220" r="5" fill="#0F294A"/>
+    <circle cx="960" cy="470" r="14" fill="#FFFFFF" stroke="#0F294A" stroke-width="2.5"/>
+    <circle cx="960" cy="470" r="4.5" fill="#1E4E8C"/>
+    <circle cx="640" cy="115" r="12" fill="#0F294A"/>
+    <circle cx="640" cy="605" r="12" fill="#0F294A"/>
+  </g>
+  <!-- Central Core -->
+  <polygon points="640,262 725,311 725,409 640,458 555,409 555,311" fill="url(#core)"/>
+  <polygon points="640,288 702,324 702,396 640,432 578,396 578,324" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="640" cy="360" r="24" fill="#FFFFFF"/>
+  <circle cx="640" cy="360" r="9" fill="#0F294A"/>
+  <!-- Corner calibration ticks -->
+  <g stroke="#0F294A" stroke-opacity="0.35" stroke-width="2">
+    <path d="M48 72V48H72M1208 48H1232V72M48 648V672H72M1208 672H1232V648"/>
+  </g>
+</svg>

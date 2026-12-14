@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="edgeBg" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FBFF"/>
+      <stop offset="100%" stop-color="#E3EDFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#edgeBg)"/>
+  <!-- Subtle concentric local-compute waves -->
+  <circle cx="480" cy="270" r="210" stroke="#0F294A" stroke-opacity="0.1" stroke-width="1.5"/>
+  <circle cx="480" cy="270" r="155" stroke="#0F294A" stroke-opacity="0.18" stroke-width="1.5"/>
+  <!-- Minimalist Laptop Frame -->
+  <rect x="275" y="140" width="410" height="260" rx="16" fill="#0F294A"/>
+  <rect x="293" y="158" width="374" height="224" rx="8" fill="#FFFFFF"/>
+  <!-- Abstract AI Waveform on Screen -->
+  <path d="M325 270C360 220 395 320 435 265C475 210 510 315 550 265C585 220 615 280 635 265" stroke="#0F294A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M325 288C365 255 400 325 445 285C485 250 520 310 560 282C595 258 618 292 635 284" stroke="#1E4E8C" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="435" cy="265" r="6" fill="#0F294A"/>
+  <circle cx="550" cy="265" r="6" fill="#0F294A"/>
+  <!-- Laptop Base -->
+  <path d="M210 412H750L725 438H235L210 412Z" fill="#0F294A"/>
+  <rect x="435" y="418" width="90" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.4"/>
+</svg>
