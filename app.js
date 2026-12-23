@@ -76,7 +76,7 @@
     if (!hero) {
       heroArticleEl.innerHTML = `
         <div class="empty-state">
-          Chưa có bài viết nổi bật. Hãy thêm bài viết từ trang <a href="admin.html" style="text-decoration:underline;font-weight:600;">Quản trị</a>.
+          Chưa có bài viết nổi bật.
         </div>
       `;
       heroArticleEl.onclick = null;
@@ -168,7 +168,7 @@
     if (filtered.length === 0) {
       newsGridEl.innerHTML = `
         <div class="empty-state">
-          Chưa có bài viết nào trong chuyên mục này. Bạn có thể thêm bài viết mới tại trang <a href="admin.html" style="text-decoration:underline;font-weight:600;">Quản trị tin tức</a>.
+          Chưa có bài viết nào trong chuyên mục này.
         </div>
       `;
       return;
